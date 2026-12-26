@@ -13,16 +13,16 @@
 5. **并发与网络编程**：进程、线程、协程、Socket。
 6. **pandas 数据分析**：Series、DataFrame、MultiIndex、merge、groupby，以及索引与数据聚合。
 7. **NumPy 数组计算**：ndarray、数组运算与广播、通用函数（ufunc）、矩阵和向量乘法、索引与切片、线性代数、聚合函数，以及数组文件的保存与读取。
-8. **PyTorch 基础**：Tensor、自动求导（autograd）、nn.Module、数据加载与训练流程、混合精度训练以及性能分析。
+8. **PyTorch 基础**：Tensor 运算与广播、自动求导（autograd）、nn.Module、数据加载与训练流程、混合精度训练以及性能分析。
 
 ## 阅读方式
 
-点击 [笔记.ipynb](笔记.ipynb) 或 [PyTorch笔记.ipynb](PyTorch笔记.ipynb) 即可在线浏览。若要运行示例，请在本地打开笔记，并根据所运行的章节安装相应的 Python 第三方库。
+点击上方的笔记链接即可在线浏览。若要运行示例，请从仓库根目录启动 Jupyter，并根据所运行的章节安装依赖。
 
 ## 环境
 
-- Python 3.9
-- Jupyter Notebook / JupyterLab
+- Python 3.11
+- Jupyter Notebook（`notebook`）或 JupyterLab（`jupyterlab`）
 - 主要依赖：
   - `numpy`
   - `pandas`
@@ -35,14 +35,41 @@
   - `tqdm`
   - `Pillow`
   - `torch`（PyTorch）
+  - `torchvision`
 
-安装依赖：
+### 安装依赖
+
+在准备运行笔记的 Python 环境中，安装 Jupyter Notebook 和基础依赖。如果使用 JupyterLab，可将命令中的 `notebook` 换成 `jupyterlab`。
 
 ```bash
-pip install numpy pandas matplotlib jieba wordcloud xlrd xlwt beautifulsoup4 requests tqdm Pillow torch
+python -m pip install notebook numpy pandas matplotlib jieba wordcloud xlrd xlwt beautifulsoup4 requests tqdm Pillow
 ```
 
-安装完成后，在仓库目录运行 `jupyter notebook`，打开需要阅读的笔记即可。
+运行 PyTorch 笔记还需要安装 `torch` 和 `torchvision`。只使用 CPU 时可执行下面的命令。需要使用 NVIDIA GPU 时，请跳过这条命令，按下方的 GPU 环境说明安装。
+
+```bash
+python -m pip install torch torchvision
+```
+
+安装完成后，在仓库根目录运行 `jupyter notebook` 或 `jupyter lab`，打开笔记并选择安装了上述依赖的 Python 内核。
+
+### GPU 环境
+
+[PyTorch笔记.ipynb](PyTorch笔记.ipynb) 中的 GPU 设备管理、混合精度显存对比和 CUDA 性能分析示例需要支持 CUDA 的 NVIDIA 显卡及兼容的驱动。请在 [PyTorch 官方安装页面](https://pytorch.org/get-started/locally/) 选择操作系统、Pip、Python 和适合本机驱动的 CUDA 版本，按页面生成的命令安装配套的 `torch` 和 `torchvision`。
+
+在笔记中运行以下代码，确认当前内核能否使用 GPU。
+
+```python
+import torch
+
+print(torch.cuda.is_available())  # True 表示 CUDA 可用
+```
+
+如果输出为 `False`，可跳过直接调用 CUDA 的单元。MNIST 训练示例会自动使用 CPU。
+
+### 中文词云字体
+
+[笔记.ipynb](笔记.ipynb) 中的词云示例默认使用 Windows 黑体（`C:/Windows/Fonts/simhei.ttf`）。如果该文件不存在，或使用 macOS、Linux，请将 `generate_word_cloud()` 中的 `font_path` 改为本机支持中文的字体文件路径。
 
 ## 致谢
 
@@ -51,4 +78,4 @@ PyTorch 笔记还参考了 [AIInfraGuide：PyTorch 框架快速入门篇](https:
 
 ## License
 
-本仓库是个人课程学习笔记，仅供学习交流使用；如有疏漏，欢迎提出建议。如需转载请注明出处。
+本仓库是个人课程学习笔记，采用 [MIT License](LICENSE) 开源协议，供学习交流使用；如有疏漏，欢迎提出建议。如需转载请注明出处。
