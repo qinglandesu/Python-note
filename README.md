@@ -1,8 +1,8 @@
 # Python 笔记
 
-这份仓库整理了我在北京大学 **Python 程序设计与数据科学导论** 课程中的学习笔记。课程由 **胡俊峰** 老师讲授，修读时间为 2023 年春季学期。
+这份仓库收录了我在北京大学 **Python 程序设计与数据科学导论** 课程中的学习笔记，以及 PyTorch 和 Transformer 专题笔记。课程由 **胡俊峰** 老师讲授，修读时间为 2023 年春季学期。
 
-主要内容保存在 [笔记.ipynb](笔记.ipynb) 和 [PyTorch笔记.ipynb](PyTorch笔记.ipynb)。可以直接在 GitHub 上预览，也可以下载后使用 Jupyter Notebook 或 JupyterLab 阅读和运行代码。
+主要内容保存在 [笔记.ipynb](笔记.ipynb)、[PyTorch笔记.ipynb](PyTorch笔记.ipynb) 和 [Transformer笔记.ipynb](Transformer笔记.ipynb)。可以直接在 GitHub 上预览，也可以下载后使用 Jupyter Notebook 或 JupyterLab 阅读和运行代码。
 
 ## 笔记内容
 
@@ -14,10 +14,13 @@
 6. **pandas 数据分析**：Series、DataFrame、MultiIndex、merge、groupby，以及索引与数据聚合。
 7. **NumPy 数组计算**：ndarray、数组运算与广播、通用函数（ufunc）、矩阵和向量乘法、索引与切片、线性代数、聚合函数，以及数组文件的保存与读取。
 8. **PyTorch 基础**：Tensor 运算与广播、自动求导（autograd）、nn.Module、数据加载与训练流程、混合精度训练以及性能分析。
+9. **从零实现 Transformer**，用 PyTorch 逐步实现多头注意力、填充掩码与因果掩码、正弦位置编码和前馈网络，组装完整的编码器与解码器。用 10 对中英文短句演示模型训练、贪心解码和交叉注意力权重解读。
 
 ## 阅读方式
 
 点击上方的笔记链接即可在线浏览。若要运行示例，请从仓库根目录启动 Jupyter，并根据所运行的章节安装依赖。
+
+建议先熟悉 PyTorch 的张量广播、自动求导和 `nn.Module`，再从头运行 [Transformer笔记.ipynb](Transformer笔记.ipynb)。
 
 ## 环境
 
@@ -45,7 +48,13 @@
 python -m pip install notebook numpy pandas matplotlib jieba wordcloud xlrd xlwt beautifulsoup4 requests tqdm Pillow
 ```
 
-运行 PyTorch 笔记还需要安装 `torch` 和 `torchvision`。只使用 CPU 时可执行下面的命令。需要使用 NVIDIA GPU 时，请跳过这条命令，按下方的 GPU 环境说明安装。
+如果只运行 **Transformer 笔记**，安装 Jupyter 和 `torch` 即可。所有示例都能在 CPU 上运行，训练数据在笔记中生成，无需下载数据集或预训练权重。
+
+```bash
+python -m pip install notebook torch
+```
+
+运行 **PyTorch 笔记**还需要 `torchvision` 来加载 MNIST 数据集。只使用 CPU 时可执行下面的命令。需要使用 NVIDIA GPU 时，请跳过这条命令，按下方的 GPU 环境说明安装。
 
 ```bash
 python -m pip install torch torchvision
@@ -74,7 +83,8 @@ print(torch.cuda.is_available())  # True 表示 CUDA 可用
 ## 致谢
 
 感谢北京大学胡俊峰老师在本课程中的精彩讲授。
-PyTorch 笔记还参考了 [AIInfraGuide：PyTorch 框架快速入门篇](https://caomaolufei.github.io/AIInfraGuide/guides/模块一-前置知识/pyroch/pytorch框架入门/)。
+PyTorch 笔记参考了 [AIInfraGuide：PyTorch 框架快速入门篇](https://caomaolufei.github.io/AIInfraGuide/guides/模块一-前置知识/pyroch/pytorch框架入门/)。
+Transformer 笔记参考了 AIInfraGuide 的 [Transformer 全貌及代码实现](https://caomaolufei.github.io/AIInfraGuide/guides/模块一-前置知识/transformer/32-transformer全貌及代码实现/) 。
 
 ## License
 
