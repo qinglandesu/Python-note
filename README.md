@@ -14,13 +14,23 @@
 6. **pandas 数据分析**：Series、DataFrame、MultiIndex、merge、groupby，以及索引与数据聚合。
 7. **NumPy 数组计算**：ndarray、数组运算与广播、通用函数（ufunc）、矩阵和向量乘法、索引与切片、线性代数、聚合函数，以及数组文件的保存与读取。
 8. **PyTorch 基础**：Tensor 运算与广播、自动求导（autograd）、nn.Module、数据加载与训练流程、混合精度训练以及性能分析。
-9. **从零实现 Transformer**，用 PyTorch 逐步实现多头注意力、填充掩码与因果掩码、正弦位置编码和前馈网络，组装完整的编码器与解码器。用 10 对中英文短句演示模型训练、贪心解码和交叉注意力权重解读。
+9. **从零实现 Transformer**，用 PyTorch 搭建 Encoder–Decoder 和 Decoder-only 两种模型，在同一组中英文短句上比较训练、逐词生成和泛化表现。
 
 ## 阅读方式
 
 点击上方的笔记链接即可在线浏览。若要运行示例，请从仓库根目录启动 Jupyter，并根据所运行的章节安装依赖。
 
-建议先熟悉 PyTorch 的张量广播、自动求导和 `nn.Module`，再从头运行 [Transformer笔记.ipynb](Transformer笔记.ipynb)。
+### Transformer 笔记导读
+
+建议先熟悉 PyTorch 的张量广播、自动求导和 `nn.Module`，再按顺序运行 [Transformer笔记.ipynb](Transformer笔记.ipynb)。两种模型共用基础模块和 10 对中英文短句，后半篇会直接调用前面定义的类和函数。
+
+| 章节 | 内容 |
+|---|---|
+| 1～6 | 从词表和错位标签出发，手写缩放点积注意力、多头注意力、填充与因果掩码、正弦位置编码和前馈网络。 |
+| 7～12 | 组装采用 Post-Norm 的 Encoder–Decoder，训练翻译模型，逐词解码并解读交叉注意力权重。 |
+| 13～18 | 将中文提示和英文译文拼成一条序列，搭建采用 Pre-Norm 的 Decoder-only 模型，验证因果性，并用损失掩码只监督译文和结束标记。 |
+| 19 | 对照 Teacher Forcing 与自回归生成，比较贪心解码、温度采样、Top-K 和 Top-P。 |
+| 20 | 轮流留出一个主谓宾组合，再增加一条「你」作宾语的样本，比较两种模型如何翻译未见过的句子。 |
 
 ## 环境
 
